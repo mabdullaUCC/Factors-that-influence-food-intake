@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Factors that influence food intake</title>
+<meta name="claude:search" content="A step-by-step physiology flow chart of the control of food intake. The viewer picks before a meal, during a meal, losing weight, gaining weight, leptin resistance, tempting food, or an intervention (CCK inhibitor, TRH, gastric bypass, MC4-R blocker), then follows the route from ghrelin, PYY, CCK, insulin and leptin through the arcuate nucleus, LHA, PVN and NTS to food intake, or predicts what rises or falls. Live numbers, stomach and body fat change. Spoken narration can be stopped. Seven background colours. Six multiple-choice questions with worked answers. Also known as an appetite, hunger and satiety simulator.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1719);--side:light-dark(#e4eaf3,#1a2130);--ink:light-dark(#10282f,#ecf5f7);--soft:light-dark(#4a646b,#a8c0c6);--line:light-dark(#b4c5c9,#3d545a);--edge:light-dark(#aebcd4,#44506e);--sig:light-dark(#8a4b00,#f5c268);--sigp:light-dark(#fdeedb,#3d2a0c);--hun:light-dark(#0b6b72,#6ed3da);--hunp:light-dark(#d6eff0,#123a3e);--ful:light-dark(#b01e55,#ff97b8);--fulp:light-dark(#fde1ea,#47192a);--out:light-dark(#0b4a86,#8cc1ff);--outp:light-dark(#dde9fa,#17273d);--on:light-dark(#fff,#101517);--pos:light-dark(#0a7a35,#6fe39a);--neg:light-dark(#c4161f,#ff8f8f);--cns:light-dark(#f0f1f4,#172023);--b1:light-dark(#d3ebec,#173437);--b2:light-dark(#f9dcf7,#3a1d39)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* each background is a fixed palette: its text never follows the device's light or dark mode */
+:root[data-bg]{color-scheme:light!important;--soft:light-dark(#3d5359,#b9ced3);--grid:none}
+:root[data-bg=slide]{--bg:#d9eef6;--side:#bfdfeb;--cns:#e9f3f7;--line:#8fb0bb}
+:root[data-bg=blush]{--bg:#ffe9e5;--side:#fbd5ce;--cns:#fff5f3;--line:#d3a9a2}
+:root[data-bg=lemon]{--bg:#fcf6cc;--side:#f3e9a4;--cns:#fffbe6;--line:#c4b878}
+:root[data-bg=graph]{--side:#e6eef5;--grid:linear-gradient(#dbe7f1 1px,#0000 1px) 0 0/24px 24px,linear-gradient(90deg,#dbe7f1 1px,#0000 1px) 0 0/24px 24px,linear-gradient(#0000,#0000)}
+:root[data-bg=chalk],:root[data-bg=night]{color-scheme:dark!important}
+:root[data-bg=chalk]{--bg:#1f3d36;--side:#17302a;--cns:#264840;--line:#5f8479;--edge:#5f8479;--b1:#17505a;--b2:#54294f}
+:root[data-bg=night]{--bg:#15131a;--side:#211e2b;--cns:#1f1c27;--line:#4d4859;--edge:#5a5470}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--grid,none) var(--bg);color:var(--ink);font:15px/1.4 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1{font-size:clamp(19px,3vh,28px);line-height:1.05;margin:0;font-weight:700}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--out);outline-offset:2px}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap">
+</head><body>
+<style>
+.app{display:grid;grid-template-columns:minmax(0,1fr) clamp(270px,29vw,380px);height:100%}
+main{display:flex;flex-direction:column;gap:clamp(3px,.9vh,9px);padding:clamp(8px,1.8vh,18px) clamp(12px,1.6vw,26px);min-height:0}
+.top{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.top{flex-wrap:wrap;gap:6px 12px!important}.snd{display:flex;flex-wrap:wrap;gap:6px}
+.snd button,.snd select{font:inherit;color:inherit;border:1px solid var(--edge);border-radius:6px;background:var(--bg);min-height:34px;padding:2px 10px;font-size:14px;flex:none}
+#nar[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}#hear{min-width:62px}#hear.on{background:var(--ful);border-color:var(--ful);color:var(--on);font-weight:700}#vo{width:92px}
+#er{margin:0;font-size:14px;font-weight:600;color:var(--ful)}
+.say{outline:2px solid var(--ful);outline-offset:3px;border-radius:4px}.n.spk rect{stroke-width:5;stroke:var(--ink)}
+#map{flex:1 1 0;min-height:0}#map svg{display:block;width:100%;height:100%}
+#ch text{font-size:15.5px;font-weight:600;text-anchor:middle;fill:var(--ink)}
+#ch .lb{font-size:14px;fill:var(--soft)}
+.n rect{fill:var(--bg);stroke:var(--line);stroke-width:1.5;stroke-dasharray:4 4;transition:fill .6s,stroke .6s}
+.n text{opacity:0;transition:opacity .6s,fill .6s}
+.n.on{cursor:pointer}.n.on rect{stroke-dasharray:none;fill:var(--p);stroke:var(--c)}.n.on text{opacity:1}
+.n.now rect{fill:var(--c)}#ch .n.now text{fill:var(--on)}
+.sig{--c:var(--sig);--p:var(--sigp)}.hun{--c:var(--hun);--p:var(--hunp)}.ful{--c:var(--ful);--p:var(--fulp)}.out{--c:var(--out);--p:var(--outp)}
+.e{fill:none;stroke:var(--k);stroke-width:2.6;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset .8s ease,opacity .25s}
+.e.on{stroke-dashoffset:0;opacity:1}.e.cut{stroke-dasharray:.03 .03;stroke-dashoffset:0;opacity:.75}
+.k0{--k:var(--soft)}.k1{--k:var(--pos)}.k2{--k:var(--neg)}
+#ch .s{font-size:21px;font-weight:700;fill:var(--k);opacity:0;transition:opacity .6s .5s}#ch .s.on{opacity:1}
+.nums{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:2px solid var(--ink)}
+.nums div{padding:5px 4px 0 0;font-size:13px;color:var(--soft)}
+.nums b{display:block;font-size:clamp(17px,2.9vh,26px);line-height:1.15;color:var(--ink);white-space:nowrap}
+#nt{margin:0;font-size:13px;color:var(--soft);line-height:1.2}
+#nt{flex:1 1 260px}.ft{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;justify-content:space-between}
+#sw{display:flex;gap:2px;flex:none}#sw button{width:30px;height:30px;padding:0;border:0;background:none;display:grid;place-items:center}#sw i{width:22px;height:22px;border-radius:50%;border:1px solid var(--soft)}#sw button[aria-pressed=true] i{outline:3px solid var(--ink);outline-offset:1px}
+aside{background:var(--side);display:flex;flex-direction:column;gap:clamp(5px,1.1vh,12px);padding:clamp(8px,1.8vh,18px) clamp(14px,1.5vw,22px);overflow-y:auto;min-height:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+aside button{min-height:clamp(33px,5.2vh,46px);border:1px solid var(--edge);border-radius:6px;background:var(--bg);padding:3px 6px;line-height:1.15;font-size:14px;transition:background-color .4s,color .4s}
+.two button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600}
+#fig{flex:1 1 86px;min-height:86px}#fig svg{display:block;width:100%;height:100%}
+#fig text{fill:var(--ink);font-size:14px}#skin{fill:light-dark(#f0cdb4,#a9785c)}
+#say{min-height:10.6em}h2{margin:0 0 4px;font-size:18px;line-height:1.2}#say p{margin:0}
+#fb{font-weight:700;margin-bottom:4px!important}
+#go,#ask button{background:var(--hun)!important;border-color:var(--hun);color:var(--on);font-weight:700;font-size:16px}
+#ask p{margin:0 0 6px;font-weight:600}
+.bar{height:5px;flex:none;background:var(--bg);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--hun);transition:width .5s}
+.seg button{border-width:2px}#cmp{grid-column:1/-1}
+#tb{position:fixed;inset:0;background:#000a;display:grid;place-items:center;padding:14px;z-index:6}
+#tb>div{background:var(--bg);border-radius:10px;padding:16px 20px;max-width:940px;width:100%;max-height:94vh;overflow:auto}
+#tb header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}#tb h2{font-size:21px}
+#tb button{border:1px solid var(--edge);border-radius:6px;background:var(--side);min-height:44px;padding:4px 14px;font-weight:700;text-align:left}
+table{border-collapse:collapse;width:100%}th{text-align:left;font-size:14px;color:var(--soft);padding:4px 14px 4px 0}td{border-top:1px solid var(--line);padding:9px 14px 9px 0;vertical-align:top}td b{font-size:17px;white-space:nowrap}#tb p{margin:10px 0 0;color:var(--soft);font-size:14px}
+.more{color:var(--hun)}.less{color:var(--ful)}
+@media(max-width:640px){thead{display:none}tr{display:block;border-top:1px solid var(--line);padding:10px 0}td{display:block;border:0;padding:3px 0}}
+#qz{position:fixed;inset:0;background:#000a;display:grid;place-items:center;padding:14px;z-index:6}
+#qz>div{background:var(--bg);border-radius:10px;padding:16px 20px;max-width:780px;width:100%;max-height:94vh;overflow:auto}
+#qz header{display:flex;justify-content:space-between;align-items:center;gap:12px}#qz h2{font-size:21px;margin:0}#qz header span{flex:none}
+#qz button{border:1px solid var(--edge);border-radius:6px;background:var(--side);min-height:42px;padding:4px 13px}
+#qn{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}#qz #qn button{min-width:44px}#qz #qn button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:700}
+#qs{margin:0 0 12px;font-size:17px;line-height:1.45}#qo{list-style:none;margin:0;padding:0;display:grid;gap:7px}#qo button{width:100%;text-align:left;line-height:1.3}
+#qo button[data-s=ok]{outline:3px solid var(--pos);outline-offset:-3px;font-weight:700}#qo button[data-s=no]{outline:3px solid var(--neg);outline-offset:-3px;font-weight:700}
+#qf{margin:12px 0 0;font-size:16px}#qa{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#qz #qd{background:var(--hun);border-color:var(--hun);color:var(--on);font-weight:700}#qz #qh.on{background:var(--ful);border-color:var(--ful);color:var(--on)}
+@media(max-width:960px){.nums{grid-template-columns:repeat(3,minmax(0,1fr))}.nums b{font-size:19px}}
+@media(max-width:640px),(max-height:430px){.app{display:flex;flex-direction:column;height:auto}#map{height:340px;flex:none}#fig{height:130px;flex:none}aside button,.snd button,.snd select{min-height:44px}.snd select{font-size:16px}#sw button{width:44px;height:44px}#sw i{width:28px;height:28px}#say{min-height:9em}.nums{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important}}
+</style>
+<div class="app">
+<main>
+<div class="top"><h1>Factors that influence food intake</h1><div class="snd" role="group" aria-label="Narration"><button type="button" id="nar" aria-pressed="true">Sound on</button><button type="button" id="hear">Listen</button><select id="vo" aria-label="Voice"><option value="">Voice</option></select><select id="ra" aria-label="Speaking speed"><option value=".8">Slow</option><option value="1" selected>Normal</option><option value="1.25">Fast</option></select><button type="button" id="qb">Questions</button></div></div><p id="er" role="status" hidden></p>
+<div id="map"><svg id="ch" viewBox="0 0 1000 620" role="group" aria-label="Flow chart of the control of food intake"><defs><marker id="m0" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--soft)"/></marker><marker id="m1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--pos)"/></marker><marker id="m2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="var(--neg)"/></marker></defs>
+<path d="M404 142H1000V524H170V436H404Z" fill="var(--cns)"/><rect x="410" y="150" width="590" height="60" fill="var(--b1)"/><rect x="410" y="312" width="590" height="60" fill="var(--b2)"/>
+<g><text class="lb" x="926" y="175">First-order</text><text class="lb" x="926" y="193">arcuate nucleus</text><text class="lb" x="926" y="337">Second-order</text><text class="lb" x="926" y="355">hypothalamus</text><text class="lb" x="222" y="516">Brain stem</text><text class="lb" x="408" y="514">Appetite-enhancing</text><text class="lb" x="892" y="496">Appetite-suppressing</text><text class="lb" x="390" y="570">Signals satiety</text></g>
+<g id="es"></g><g id="ns"></g><g id="ss"></g></svg></div>
+<div class="nums" id="nums"></div><div class="ft"><p id="nt"></p><div id="sw" role="group" aria-label="Background colour"></div></div>
+</main>
+<aside>
+<div class="two seg" role="group" aria-label="Type of route"><button type="button" id="g0">Situations</button><button type="button" id="g1">Interventions</button></div>
+<div class="two" role="group" aria-label="Route" id="ty"></div>
+<div class="two" role="group" aria-label="Mode"><button type="button" id="ex">Explain</button><button type="button" id="pr">Predict first</button></div>
+<div id="fig"><svg viewBox="0 0 300 126" role="img" aria-labelledby="ft"><title id="ft">Person with stomach filling and body fat</title>
+<g stroke="var(--ink)" stroke-width="2"><g id="skin"><path id="bod"/><rect x="58" y="40" width="18" height="16" rx="5"/><circle cx="67" cy="24" r="19"/></g><circle id="mind" cx="67" cy="20" r="8"/></g>
+<clipPath id="sc"><path d="M70 74C76 72 78 78 84 80C92 84 88 106 72 107C62 108 56 104 54 99C62 100 70 96 70 86Z"/></clipPath><path d="M70 74C76 72 78 78 84 80C92 84 88 106 72 107C62 108 56 104 54 99C62 100 70 96 70 86Z" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/><rect id="fill" x="50" width="44" height="40" fill="var(--sig)" clip-path="url(#sc)"/>
+<g id="cl"></g></svg></div>
+<div id="say" aria-live="polite"><p id="fb"></p><h2 id="t"></h2><p id="x"></p></div>
+<div id="ask" hidden><p id="q"></p><div class="two"><button type="button" id="up">↑ Rises</button><button type="button" id="dn">↓ Falls</button></div></div>
+<button type="button" id="go">Next</button>
+<div class="bar"><i id="pb"></i></div>
+<div class="two"><button type="button" id="bk">Back</button><button type="button" id="pl">Play all</button></div>
+</aside>
+</div>
+<div id="tb" hidden role="dialog" aria-modal="true" aria-labelledby="th"><div><header><h2 id="th">Interventions compared</h2><button type="button" id="tx">Close</button></header>
+<table><thead><tr><th>Intervention</th><th>Hunger</th><th>Key mechanism</th><th>Clinical context</th></tr></thead><tbody id="tr"></tbody></table>
+<p>Choose an intervention to follow its route through the chart.</p></div></div>
+<div id="qz" hidden role="dialog" aria-modal="true" aria-labelledby="qt"><div><header><h2 id="qt"></h2><span><button type="button" id="qh">Listen</button> <button type="button" id="qx">Close</button></span></header>
+<div id="qn" role="group" aria-label="Choose a question"></div><p id="qs"></p><ol id="qo"></ol><p id="qf" aria-live="polite"></p>
+<div id="qa"><button type="button" id="qd">Show it on the chart</button><button type="button" id="qe">Next question</button><button type="button" id="qr">Clear answers</button></div></div></div>
+<script>
+{
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// id:[centre x, centre y, type, line 1, line 2, width]; an arrow is added to line 1 for each situation
+const ND={
+meal:[80,96,'sig','Meal','',140],glu:[262,96,'sig','Glucose, other','nutrients in blood',160],ins:[510,96,'sig','Insulin','',170],lep:[760,96,'sig','Leptin','',170],fat:[760,28,'sig','Body fat stores','',170],
+duo:[80,210,'sig','Fat, nutrients','in duodenum',146],cck:[80,330,'ful','CCK','',110],
+ghr:[262,170,'hun','Ghrelin','from the stomach',160],pyy:[262,236,'ful','PYY 3-36','from the intestine',160],sto:[262,302,'sig','Stomach','distension',160],vag:[262,368,'ful','Vagus nerve','afferents',160],nts:[262,470,'ful','NTS satiety','centre',160],
+npy:[510,180,'hun','NPY-secreting','neurons',170],pom:[760,180,'ful','POMC-secreting','neurons',170],np:[510,254,'hun','Neuropeptide Y','',170],mc:[760,254,'ful','Melanocortins','α-MSH',170],
+lha:[510,342,'hun','LHA neurons','hunger centre',170],pvn:[760,342,'ful','PVN neurons','',170],
+orx:[488,424,'hun','Orexins','',120],mch:[600,424,'hun','MCH','',76],trh:[683,424,'ful','TRH','',62],crh:[802,424,'ful','Corticotropin-','releasing hormone',156],
+food:[620,580,'out','Food intake','',200],soc:[893,580,'out','Smell, stress,','supply, custom',190]};
+// from, to, path, kind (0 leads to, 1 stimulates, 2 inhibits), sign x, y
+const ED=[['meal','glu','M150 96H178',0],['meal','duo','M65 118V184',0],['meal','pyy','M125 118V136H166V236H178',0],['meal','sto','M125 118V136H166V302H178',0],['duo','cck','M80 232V304',0],['glu','ins','M342 96H421',0],['ins','fat','M510 74V28H671',0],['fat','lep','M760 50V72',0],
+['ins','npy','M480 118V155',2,466,146],['lep','npy','M715 118V134H550V155',2,566,152],['lep','pom','M775 118V155',1,792,146],['ghr','npy','M342 170H421',1,400,164],['pyy','npy','M342 236H384V192H421',2,400,210],
+['npy','np','M510 202V228',0],['pom','mc','M760 202V228',0],['np','lha','M480 276V316',1,466,304],['np','pvn','M550 276L716 318',2,694,300],['mc','lha','M720 276L554 318',2,576,300],['mc','pvn','M790 276V316',1,806,304],
+['lha','orx','M488 364V398',0],['lha','mch','M560 364L590 398',0],['pvn','crh','M810 364V398',0],['trh','mch','M652 424H642',2,646,412],
+['lha','nts','M440 364V382H374V460H346',2,358,452],['pvn','nts','M710 364V390H391V482H346',1,358,502],['cck','nts','M80 352V470H178',1,164,462],['sto','vag','M262 324V342',0],['vag','nts','M262 390V444',1,279,434],
+['orx','food','M488 446V530H560V554',1,546,550],['mch','food','M600 446V554',1,616,550],['crh','food','M802 446V530H680V554',2,697,550],['nts','food','M262 492V580H516',2,502,574],['soc','food','M798 580H724',1,740,574]];
+// numbers: ghrelin, PYY, leptin, NPY neurons, POMC neurons, food intake, stomach filling 0-1, body fat
+const N0=[100,100,100,100,100,100,.3,100];
+const HU='npy np lha orx mch food ',FU='pvn trh crh nts ';
+const TY=[
+{n:'Before a meal',u:'ghr '+HU,d:[
+['The stomach is empty','An empty stomach releases ghrelin. It is the only hormone on this chart that makes you want to eat, and it peaks just before a meal.',['ghr'],[150,65,100,100,100,100,.05,100],'Ghrelin:',1],
+['NPY neurons switch on','Ghrelin stimulates the NPY-secreting neurons in the arcuate nucleus, and they release more neuropeptide Y.',['npy','np'],[150,65,100,130,100,105,.05,100],'NPY neuron firing:',1],
+['One message, two targets','Neuropeptide Y stimulates the lateral hypothalamic area, the hunger centre. It inhibits the paraventricular nucleus.',['lha','pvn'],[150,65,100,130,100,112,.05,100],'Firing of PVN neurons:',0],
+['The appetite pathway opens','LHA neurons release orexins and MCH. These come from separate groups of cells, and both push food intake up.',['orx','mch'],[150,65,100,130,100,125,.05,100],'Orexin release:',1],
+['The brake comes off','A quieter PVN releases less corticotropin-releasing hormone, which normally suppresses appetite. It also makes less TRH, which normally inhibits MCH.',['crh','trh'],[150,65,100,130,100,132,.05,100],'Corticotropin-releasing hormone:',0],
+['The satiety centre goes quiet','The LHA inhibits the NTS, and the PVN no longer drives it. The “stop eating” signal fades.',['nts'],[150,65,100,130,100,138,.05,100],'Satiety signal from the NTS:',0],
+['You start to eat','More “go” and less “stop” reach the same output. The meal begins.',['food'],[150,65,100,130,100,140,.05,100],'Food intake:',1]]},
+{n:'During a meal',u:'glu ins duo cck pyy sto vag '+FU,d:[
+['Food arrives','The meal acts on several sensors at once, each at its own speed.',['meal'],[140,75,100,125,100,130,.5,100]],
+['Stretch and nutrients','The stomach fills. Fat and other nutrients enter the duodenum, and glucose rises in the blood.',['sto','duo','glu'],[115,90,100,115,100,120,.95,100],'Stomach distension:',1],
+['The hunger hormone fades','Ghrelin falls as nutrients are absorbed. The meal removes the “go” signal as well as adding “stop” signals.',['ghr'],[55,100,100,95,100,105,.95,100],'Ghrelin:',0],
+['The gut says stop','Fat in the duodenum releases CCK. The intestine releases PYY.',['cck','pyy'],[50,140,100,92,100,98,.95,100],'PYY and CCK:',1],
+['Insulin rises','Glucose stimulates insulin. In the brain, insulin inhibits the NPY neurons.',['ins'],[50,140,100,86,100,92,.9,100],'Insulin:',1],
+['NPY neurons quieten','Less ghrelin, more PYY and more insulin all point the same way.',['npy','np'],[50,145,100,75,100,82,.9,100],'NPY neuron firing:',0],
+['The balance tips','The LHA loses its stimulation. The PVN is released from inhibition.',['lha','pvn'],[50,145,100,75,100,75,.85,100],'Firing of LHA neurons:',0],
+['Both pathways follow','Orexins and MCH fall, while corticotropin-releasing hormone rises.',['orx','mch','crh','trh'],[50,145,100,75,100,68,.85,100],'Corticotropin-releasing hormone:',1],
+['The satiety centre fires','The NTS receives stomach stretch through the vagus, CCK, and drive from the PVN. In the body, CCK acts mostly on vagal nerve endings.',['vag','nts'],[50,145,100,75,100,58,.85,100],'Satiety signal from the NTS:',1],
+['The meal ends','Strong “stop” signals reach the output. Leptin has not changed: it does not control single meals.',['food'],[50,145,100,75,100,55,.85,100],'Food intake:',0]]},
+{n:'Losing weight',u:'npy np lha orx mch food',d:[
+['Fat stores shrink','After weeks of dieting, there is less adipose tissue.',['fat'],[105,100,100,100,100,100,.3,65]],
+['Leptin and insulin fall','Plasma leptin is proportional to fat mass, so it drops. Fasting insulin drops too.',['lep','ins'],[110,100,60,100,100,100,.3,65],'Leptin:',0],
+['NPY neurons escape','Leptin and insulin normally inhibit these neurons. With less of both, they fire more.',['npy','np'],[115,95,60,130,100,115,.3,65],'NPY neuron firing:',1],
+['POMC neurons lose their drive','Leptin normally stimulates these neurons. They now release less melanocortin, such as α-MSH.',['pom','mc'],[115,95,60,130,72,122,.3,65],'POMC neuron firing:',0],
+['Two changes, one direction','More neuropeptide Y and less melanocortin both excite the LHA and both quieten the PVN.',['lha','pvn'],[115,95,60,130,72,130,.3,65],'Firing of LHA neurons:',1],
+['The pathways shift','Orexins and MCH rise. Corticotropin-releasing hormone falls.',['orx','mch','crh','trh'],[115,95,60,130,72,140,.3,65],'Orexin release:',1],
+['Meals satisfy less','The NTS gets less drive from the hypothalamus, so it takes a bigger meal to feel full.',['nts'],[115,95,60,130,72,146,.3,65],'Satiety signal from the NTS:',0],
+['Hunger defends the fat stores','Food intake is pushed up until the fat returns. This is one reason why lost weight is so often regained.',['food'],[115,95,60,130,72,150,.3,65],'Food intake:',1]]},
+{n:'Gaining weight',u:'fat lep ins pom mc '+FU,d:[
+['Fat stores grow','For a few weeks, more energy is eaten than used. Insulin helps to store it as fat.',['fat'],[100,100,100,100,100,100,.3,130]],
+['Leptin and insulin rise','More adipose tissue makes more leptin. Fasting insulin rises too.',['lep','ins'],[95,100,130,100,100,100,.3,130],'Leptin:',1],
+['NPY neurons are held back','Leptin and insulin inhibit them, so less neuropeptide Y is released.',['npy','np'],[95,100,130,78,100,88,.3,130],'NPY neuron firing:',0],
+['POMC neurons are driven','Leptin stimulates them, and they release more melanocortin.',['pom','mc'],[95,100,130,78,122,82,.3,130],'POMC neuron firing:',1],
+['The PVN takes over','Melanocortins stimulate the PVN through MC4 receptors and inhibit the LHA.',['pvn','lha'],[95,100,130,78,122,76,.3,130],'Firing of PVN neurons:',1],
+['The pathways shift','Corticotropin-releasing hormone rises. Orexins and MCH fall.',['crh','trh','orx','mch'],[95,100,130,78,122,70,.3,130],'Orexin release:',0],
+['Meals satisfy more','The PVN stimulates the NTS, so fullness comes sooner.',['nts'],[95,100,130,78,122,66,.3,130],'Satiety signal from the NTS:',1],
+['Appetite falls','Eating less lets the fat stores drift back. It is the same loop as in weight loss, running the other way.',['food'],[95,100,130,78,122,64,.3,130],'Food intake:',0]]},
+{n:'Leptin resistance',u:'fat lep '+HU,cut:['lep>npy','lep>pom'],d:[
+['Fat stores are large','This is the usual situation in common obesity.',['fat'],[90,95,100,100,100,100,.3,200]],
+['Leptin is high','The adipose tissue is doing its job. Plasma leptin matches the large fat mass.',['lep'],[90,95,200,100,100,100,.3,200],'Leptin:',1],
+['The message is not heard','NPY neurons respond poorly to leptin, so they are not held back. The crossed-out arrows show the lost signal.',['npy','np'],[90,95,200,118,100,108,.3,200],'NPY neuron firing:',1],
+['POMC neurons are not driven','They miss the leptin signal too, so melanocortin stays low for this much fat.',['pom','mc'],[90,95,200,118,82,114,.3,200],'POMC neuron firing:',0],
+['The brain sees empty stores','The LHA and PVN behave as they do in weight loss, although the fat stores are full.',['lha','pvn'],[90,95,200,118,82,118,.3,200],'Firing of LHA neurons:',1],
+['The appetite pathway stays open','Orexins and MCH are up, and corticotropin-releasing hormone is down.',['orx','mch','crh','trh'],[90,95,200,118,82,123,.3,200],'Corticotropin-releasing hormone:',0],
+['Fullness comes late','The hypothalamus gives the NTS less support, so meals are larger.',['nts'],[90,95,200,118,82,126,.3,200],'Satiety signal from the NTS:',0],
+['A higher weight is defended','Intake stays up until fat and leptin are high enough to be heard. Extra leptin by injection therefore helps little. It works well in the rare people who make none.',['food'],[90,95,200,118,82,128,.3,200],'Food intake:',1]]},
+{n:'Tempting food',u:'duo sto glu ins cck pyy vag soc food '+FU,d:[
+['A large meal has just ended','The stomach is stretched and nutrients are being absorbed.',['meal','sto','duo','glu','ins'],[60,120,100,90,100,85,1,100]],
+['The gut signals are strong','PYY and CCK are high, and ghrelin is low.',['cck','pyy','ghr'],[45,150,100,85,100,75,1,100],'Ghrelin:',0],
+['The hypothalamus agrees','NPY neurons and the LHA are quiet, and the PVN is active.',['npy','np','lha','pvn'],[45,150,100,72,100,65,1,100],'NPY neuron firing:',0],
+['Every pathway says stop','Orexins and MCH are low. Corticotropin-releasing hormone and the NTS satiety signal are high.',['orx','mch','crh','trh','vag','nts'],[45,150,100,72,100,55,1,100],'Satiety signal from the NTS:',1],
+['Then dessert arrives','Smell, taste, stress, easy supply and social custom act from higher brain centres. They can push intake up, as here, or down.',['soc'],[45,150,100,72,100,75,1,100]],
+['Eating without hunger','Intake rises although every internal signal still says stop. This is why surroundings matter so much for body weight.',['food'],[45,150,100,72,100,115,1,100],'Food intake:',1]]},
+{n:'CCK inhibitor',g:1,u:'food',eq:'meal duo sto cck vag',cut:['cck>nts'],ef:1,me:'Blocks CCK1 receptors, so the gut-to-brain satiety signal is lost',cc:'Research only (obesity and satiety models)',d:[
+['A normal meal is eaten','A drug such as devazepide or loxiglumide has been given first. The meal still stretches the stomach and brings fat to the duodenum.',['meal','sto','duo'],[100,100,100,100,100,100,.9,100]],
+['CCK is still released','The drug does not stop CCK secretion. It blocks the CCK1 receptor, so the message is sent but not received.',['cck'],[100,100,100,100,100,100,.9,100]],
+['The satiety centre hears less','The crossed-out arrow shows the lost CCK signal. The NTS now depends on stomach stretch through the vagus.',['vag','nts'],[100,100,100,100,100,104,.9,100],'Satiety signal from the NTS:',0],
+['The meal goes on longer','Fullness comes later, so the meal is larger. The effect is clear in rats but small in people, because PYY, stretch and leptin still work.',['food'],[100,100,100,100,100,110,1,100],'Food intake:',1]]},
+{n:'TRH',g:1,u:'trh',eq:'pom mc pvn',ef:0,me:'Inhibits MCH neurons in the hypothalamus. Also raises thyroid hormones. TRH neurons are switched on by the POMC and MC4-R pathway',cc:'Limited use (side effects, very short action)',d:[
+['TRH is given','TRH is best known for releasing TSH, but it also acts inside the brain. Given into the brain, it makes animals eat less.',['trh'],[100,100,100,100,100,100,.3,100]],
+['Where TRH normally comes from','POMC neurons release α-MSH, which acts on MC4 receptors on TRH neurons in the PVN. TRH is therefore a step after POMC and MC4-R. Giving TRH joins the pathway below them.',['pom','mc','pvn'],[100,100,100,100,100,100,.3,100]],
+['MCH neurons are inhibited','TRH quietens the MCH neurons of the lateral hypothalamus. In brain slices it did not change POMC or NPY neurons.',['mch'],[100,100,100,100,100,88,.3,100],'MCH neuron activity:',0],
+['Hunger falls','With less MCH, the drive to eat is weaker. TRH also raises thyroid hormones, which increase energy use. That can cause weight loss, but a large excess of thyroid hormone increases appetite.',['food'],[100,100,100,100,100,82,.3,97],'Food intake:',0]]},
+{n:'Gastric bypass',g:1,u:'sto pyy vag '+FU,eq:'meal',ef:0,me:'More GLP-1 and PYY, less ghrelin, altered anatomy',cc:'Obesity treatment (surgical)',d:[
+['A small meal is eaten','The stomach is now a small pouch joined directly to the jejunum. Food misses most of the stomach and the duodenum.',['meal'],[100,100,100,100,100,100,.4,180]],
+['The pouch fills quickly','Even a small meal stretches it.',['sto'],[100,100,100,100,100,96,1,180],'Stretch of the pouch by a small meal:',1],
+['The lower gut responds strongly','Nutrients reach the lower intestine fast, and its L cells release much more PYY and GLP-1. GLP-1 is not on this slide’s chart, but it also promotes satiety.',['pyy'],[100,240,100,95,100,88,1,180],'PYY and GLP-1 after a meal:',1],
+['Ghrelin is often lower','Food no longer passes the part of the stomach that makes most ghrelin. Studies differ on how much it falls.',['ghr'],[70,240,100,85,100,82,1,180],'Ghrelin:',0],
+['NPY neurons quieten','More PYY and less ghrelin both reduce their firing.',['npy','np'],[70,240,100,68,100,76,1,180],'NPY neuron firing:',0],
+['The balance tips to satiety','The LHA is less active, and the PVN is released from inhibition.',['lha','pvn','orx','mch','crh','trh'],[70,240,100,68,100,68,1,180],'Firing of PVN neurons:',1],
+['The satiety centre fires early','Stretch signals and the PVN both drive the NTS.',['vag','nts'],[70,240,100,68,100,62,1,180],'Satiety signal from the NTS:',1],
+['Meals become small','Hunger is lower and fullness comes sooner.',['food'],[70,240,100,68,100,60,1,170],'Food intake:',0],
+['Fat and leptin fall later','After ordinary dieting, low leptin brings strong hunger. Here the gut signals hold much of that hunger back, so weight loss lasts better.',['fat','lep'],[70,240,60,74,88,65,1,115],'Leptin, after months:',0]]},
+{n:'MC4-R blocker',g:1,u:'lha orx mch food',eq:'pom mc',cut:['mc>lha','mc>pvn'],ef:1,me:'Blocks the α-MSH satiety pathway at the MC4 receptor',cc:'Cachexia (experimental). Loss of the receptor causes genetic obesity',d:[
+['α-MSH is released as usual','POMC neurons work normally and release melanocortins such as α-MSH.',['pom','mc'],[100,100,100,100,100,100,.3,100]],
+['The receptor is blocked','The crossed-out arrows show α-MSH losing its effect. The PVN is no longer driven, and the LHA is no longer held back.',['pvn','lha'],[100,100,100,100,100,115,.3,100],'Firing of PVN neurons:',0],
+['The pathways shift','Orexins and MCH rise. Corticotropin-releasing hormone and TRH fall.',['orx','mch','crh','trh'],[100,100,100,100,100,126,.3,100],'Orexin release:',1],
+['Fullness fades','The NTS gets less support from the PVN and more inhibition from the LHA.',['nts'],[100,100,100,100,100,134,.3,100],'Satiety signal from the NTS:',0],
+['Hunger rises','This could help patients with cachexia, who lose appetite and weight, but it is still experimental. People born with a faulty MC4 receptor have the same strong hunger and develop obesity. An MC4-R activator does the opposite.',['food'],[100,100,100,100,100,140,.3,104],'Food intake:',1]]}];
+let k=0,predict=0,i=0,score=[0,0],tried={},timer=0,cur=[...N0],run=0,box=[0,0,1000,620],camRun=0;
+const steps=()=>[TY[k].g?['Before '+(k===6?'the drug':k===8?'surgery':'treatment'),`${TY[k].n}: ${TY[k].ef?'more':'less'} hunger. ${TY[k].me}. Clinical context: ${TY[k].cc}. Press Start.`,[],k===8?[100,100,100,100,100,100,.3,180]:N0]:['Between meals','Hunger and satiety signals are in balance. Choose a situation, then press Start to follow its route through the chart.',[],N0],...TY[k].d];
+const at=(id,S=steps())=>S.findIndex(s=>s[2].includes(id));
+const lab=q=>(q==='meal'||(TY[k].eq||'').split(' ').includes(q)?'':TY[k].u.split(' ').includes(q)?'↑ ':'↓ ')+ND[q][3];
+$('ty').innerHTML=TY.map((t,j)=>`<button type="button" id="y${j}">${t.n}</button>`).join('')+'<button type="button" id="cmp">Compare all four</button>';
+$('tr').innerHTML=TY.map((t,j)=>t.g?`<tr><td><button type="button" data-k="${j}">${t.n}</button></td><td><b class="${t.ef?'more':'less'}">${t.ef?'↑ More':'↓ Less'}</b></td><td>${t.me}</td><td>${t.cc}</td></tr>`:'').join('');
+$('es').innerHTML=ED.map((e,j)=>`<path class="e k${e[3]}" id="e${j}" pathLength="1" d="${e[2]}"/>`).join('');
+$('ss').innerHTML=ED.map((e,j)=>e[3]?`<text class="s k${e[3]}" id="s${j}" x="${e[4]}" y="${e[5]}"></text>`:'').join('');
+$('ns').innerHTML=Object.entries(ND).map(([q,n])=>`<g class="n ${n[2]}" id="n-${q}"><rect x="${n[0]-n[5]/2}" y="${n[1]-22}" width="${n[5]}" height="44" rx="6"/><text id="l-${q}" x="${n[0]}" y="${n[1]+(n[4]?-3:5)}"></text><text x="${n[0]}" y="${n[1]+14}">${n[4]}</text></g>`).join('');
+const arrow=(a,b)=>{const r=a/b-1;return Math.abs(r)<.02?'↔':r>0?'↑':'↓'};
+function nums(v){cur=v;
+ $('nums').innerHTML=['Ghrelin','PYY','Leptin','NPY neurons','POMC neurons','Food intake'].map((n,j)=>`<div>${n}<b>${arrow(v[j],100)} ${v[j].toFixed(0)}%</b></div>`).join('');
+ const w=26+v[7]*.13,b=v[5];$('bod').setAttribute('d',`M${67-w} 124Q${61-w} 58 60 54H74Q${73+w} 58 ${67+w} 124Z`);$('fill').setAttribute('y',108-36*v[6]);
+ $('mind').setAttribute('fill',b>108?'var(--hun)':b<92?'var(--ful)':'var(--line)');
+ $('cl').innerHTML=[['Stomach',v[6]<.15?'empty':v[6]<.45?'part full':v[6]<.8?'filling':'full'],['Body fat',v[7]<90?'low':v[7]<115?'normal':v[7]<160?'raised':'high'],['Urge to eat',b>=135?'strong':b>108?'raised':b<70?'low':b<92?'lower':'normal']].map((r,j)=>`<text x="136" y="${36+j*32}">${r[0]}: <tspan font-weight="700">${r[1]}</tspan></text>`).join('')}
+function tween(ms,f){let t0=0;const go=n=>{t0=t0||n;const p=Math.min(1,(n-t0)/ms);if(f(p*p*(3-2*p))!==false&&p<1)requestAnimationFrame(go)};if(calm)f(1);else requestAnimationFrame(go)}
+function camera(jump){
+ const W=$('map').clientWidth,HH=$('map').clientHeight,s=steps()[i];if(!W||!HH)return;
+ let to=[0,0,1000,620];
+ if(Math.min(W/1000,HH/620)<.6&&i>0&&i<steps().length-1){const z=.86,w=Math.min(1000,W/z),h=Math.min(620,HH/z),xs=s[2].map(q=>ND[q][0]),ys=s[2].map(q=>ND[q][1]);
+  const cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2;
+  // zoom out enough to hold every box of the step
+  const f=Math.max(1,(Math.max(...xs)-Math.min(...xs)+190)/w,(Math.max(...ys)-Math.min(...ys)+70)/h),w2=Math.min(1000,w*f),h2=Math.min(620,h*f);
+  to=[Math.max(0,Math.min(1000-w2,cx-w2/2)),Math.max(0,Math.min(620-h2,cy-h2/2)),w2,h2]}
+ const from=[...box],id=++camRun,set=()=>$('ch').setAttribute('viewBox',box.map(v=>v.toFixed(1)).join(' '));
+ if(jump){box=to;return set()}
+ tween(900,e=>{if(id!==camRun)return false;box=from.map((a,q)=>a+(to[q]-a)*e);set()})}
+function show(jump){
+ const S=steps(),s=S[i],T=TY[k],lit={};
+ for(const q in ND){const p=at(q,S),g=$('n-'+q),y=p>=0&&p<=i,w=lab(q);if(y||p<0)$('l-'+q).textContent=w;else $('l-'+q).textContent='';
+  lit[q]=y;g.classList.toggle('on',y);g.classList.toggle('now',p===i);
+  if(y){g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',w.replace('↑','Up:').replace('↓','Down:')+' '+ND[q][4]+': go to this step');g.removeAttribute('aria-hidden')}
+  else{['tabindex','role','aria-label'].forEach(a=>g.removeAttribute(a));g.setAttribute('aria-hidden','true')}}
+ ED.forEach((e,j)=>{const y=lit[e[0]]&&lit[e[1]],c=(T.cut||[]).includes(e[0]+'>'+e[1]),p=$('e'+j);p.classList.toggle('on',y);p.classList.toggle('cut',y&&c);if(y)p.setAttribute('marker-end',`url(#m${e[3]})`);else p.removeAttribute('marker-end');
+  if(e[3]){$('s'+j).classList.toggle('on',y);$('s'+j).textContent=c?'✕':e[3]===1?'+':'−'}});
+ const grp=T.g?1:0;TY.forEach((x,j)=>$('y'+j).hidden=(x.g||0)!==grp);$('cmp').hidden=!grp;$('g0').setAttribute('aria-pressed',!grp);$('g1').setAttribute('aria-pressed',!!grp);
+ $('nt').textContent=`Teaching values, % of the level ${grp?'without the treatment':'between meals'}. Trust the directions, not the exact numbers.`;
+ $('t').textContent=s[0];$('x').textContent=s[1];
+ if(!calm&&!jump)[$('t'),$('x')].forEach(e=>e.animate([{opacity:0},{opacity:1}],{duration:600}));
+ const n=S[i+1],asks=predict&&n&&n[4];$('ask').hidden=!asks;$('go').hidden=!!asks;if(asks)$('q').textContent='What happens next? '+n[4];
+ $('go').textContent=i===0?'Start':n?'Next':'Start again';$('pb').style.width=i/(S.length-1)*100+'%';
+ [['ex',!predict],['pr',predict],...TY.map((_,j)=>['y'+j,j===k])].forEach(([b,v])=>$(b).setAttribute('aria-pressed',!!v));
+ $('pl').textContent=playing?'Pause':'Play all';
+ const id=++run,f=[...cur];if(jump)nums(s[3]);else tween(900,e=>{if(id!==run)return false;nums(f.map((a,q)=>a+(s[3][q]-a)*e))});
+ camera(jump)}
+/* narration: one sentence per utterance, so a stop is immediate and long texts are never cut off */
+const syn=window.speechSynthesis,canSay=!!(syn&&window.SpeechSynthesisUtterance),store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+let sound=store.get('food-sound')!=='off',keep=[],wd=0,playing=0;
+const SAY={duo:'fat and nutrients in the duodenum',glu:'glucose in the blood',ghr:'ghrelin',pyy:'PYY',sto:'stomach distension',vag:'vagus nerve activity',nts:'the NTS satiety centre',npy:'NPY neurons',pom:'POMC neurons',mc:'melanocortins',lha:'LHA hunger neurons',crh:'corticotropin-releasing hormone',soc:'smell, stress, supply and custom'};
+const spoken=s=>s.replace(/α-MSH/g,'alpha M S H').replace(/MC4-R/g,'M C 4 receptor').replace(/MC4/g,'M C 4').replace(/GLP-1/g,'G L P 1').replace(/CCK1/g,'C C K 1').replace(/%/g,' percent').replace(/\bPOMC\b/g,'pom C').replace(/\b(NPY|PYY|CCK|LHA|PVN|NTS|MCH|TRH|TSH)\b/g,m=>m.split('').join(' '));
+const unmark=()=>{for(const e of document.querySelectorAll('.say,.spk'))e.classList.remove('say','spk')};
+const hush=()=>{clearTimeout(wd);for(const u of keep)u.onstart=u.onend=u.onerror=null;keep=[];try{syn?.cancel()}catch{}unmark();hearUI(false)};
+function script(){const S=steps(),s=S[i],p=S[i-1],o=[],cut=(e,t)=>{for(const x of t.match(/[^.!?]+[.!?]+[”"]?|[^.!?]+$/g)||[])if(x.trim())o.push([[e],x.trim()])};
+ if($('fb').textContent)cut($('fb'),$('fb').textContent);
+ o.push([[$('t')],s[0]+'.']);cut($('x'),s[1]);
+ for(const[w,a]of[['Going up','↑'],['Going down','↓']]){const l=s[2].filter(q=>lab(q)[0]===a);if(l.length)o.push([l.map(q=>$('n-'+q)),w+': '+l.map(q=>SAY[q]||ND[q][3]).join(', ')+'.'])}
+ if(p&&p[3][5]!==s[3][5])o.push([[$('nums')],`Food intake is now ${s[3][5]}% of ${TY[k].g?'the level without treatment':'the level between meals'}.`]);
+ if(!$('ask').hidden)o.push([[$('q')],$('q').textContent.replace(/:$/,'')+': does it rise or fall?']);
+ return o}
+const hearUI=on=>{for(const h of ['hear','qh']){$(h).textContent=on?'Stop':'Listen';$(h).classList.toggle('on',on)}};
+function speak(done,lines){hush();$('er').hidden=true;
+ const fail=()=>{hush();$('er').textContent=canSay?'No speech started. Check the volume, or open the page in Chrome, Edge or Safari.':'This browser cannot speak text. Try Chrome, Edge or Safari.';$('er').hidden=false;done?.(5500)};
+ if(!canSay)return fail();
+ const L=lines||script(),v=syn.getVoices().find(x=>x.voiceURI===$('vo').value);hearUI(true);
+ keep=L.map(([els,t],n)=>{const u=new SpeechSynthesisUtterance(spoken(t));u.lang=v?v.lang:'en-GB';if(v)u.voice=v;u.rate=+$('ra').value;
+  u.onstart=()=>{clearTimeout(wd);unmark();for(const e of els)e.classList.add(e.classList.contains('n')?'spk':'say')};
+  u.onend=()=>{if(n===L.length-1){hush();done?.(900)}};u.onerror=fail;return u});
+ wd=setTimeout(fail,4000);for(const u of keep)syn.speak(u)}
+const voices=()=>{const o=$('vo').value||store.get('food-voice')||'',l=syn.getVoices().filter(v=>/^en/i.test(v.lang));$('vo').replaceChildren(new Option('Voice',''),...l.map(v=>new Option(v.name,v.voiceURI)));if(l.some(v=>v.voiceURI===o))$('vo').value=o};
+if(canSay){voices();syn.addEventListener?.('voiceschanged',voices)}
+{const v=store.get('food-rate');if([...$('ra').options].some(o=>o.value===v))$('ra').value=v}
+const sndUI=()=>{$('nar').textContent=sound?'Sound on':'Sound off';$('nar').setAttribute('aria-pressed',sound)};sndUI();
+const halt=()=>{clearTimeout(timer);timer=0;playing=0;hush()};
+function move(j,note='',done){i=Math.max(0,Math.min(steps().length-1,j));$('fb').textContent=note;show();if(sound)speak(done);else hush()}
+$('nar').onclick=()=>{sound=!sound;store.set('food-sound',sound?'on':'off');sndUI();if(sound){if(!playing)speak()}else{const talking=keep.length;hush();if(playing&&talking)queue(3000)}};
+$('hear').onclick=()=>{if(keep.length){halt();show()}else{if(playing)halt();show();speak()}};
+$('vo').onchange=()=>{store.set('food-voice',$('vo').value);if(keep.length&&!playing)speak()};
+$('ra').onchange=()=>{store.set('food-rate',$('ra').value);if(keep.length&&!playing)speak()};
+addEventListener('pagehide',hush);
+function next(){const end=i===steps().length-1;if(end){score=[0,0];tried={}}move(end?0:i+1)}
+$('go').onclick=()=>{halt();next()};$('bk').onclick=()=>{halt();move(i-1)};
+[['up',1],['dn',0]].forEach(([b,a])=>$(b).onclick=()=>{const right=steps()[i+1][5]===a,key=k+'-'+(i+1);if(!tried[key]){tried[key]=1;score[1]++;if(right)score[0]++}
+ move(i+1,`${right?'Correct.':'Not this time: it '+(a?'falls':'rises')+'.'} Score ${score[0]} of ${score[1]}`);($('ask').hidden?$('go'):$('up')).focus({preventScroll:true})});
+$('ex').onclick=()=>{halt();predict=0;$('fb').textContent='';show()};$('pr').onclick=()=>{halt();predict=1;show()};
+TY.forEach((_,j)=>$('y'+j).onclick=()=>{halt();k=j;move(i?1:0)});
+// Play all waits for the narration to finish before it moves on
+const advance=()=>{if(!playing)return;const end=i+1>=steps().length-1;move(i+1,'',ms=>end?finish():queue(ms));if(!sound)queue(end?0:6500)};
+const finish=()=>{clearTimeout(timer);timer=0;playing=0;show()};
+const queue=ms=>{clearTimeout(timer);timer=setTimeout(()=>i>=steps().length-1?finish():advance(),ms)};
+$('pl').onclick=()=>{if(playing){halt();return show()}halt();predict=0;if(i===steps().length-1)i=0;playing=1;advance()};
+for(const q in ND){const g=$('n-'+q),f=()=>{const p=at(q);if(p>=0&&p<=i){halt();move(p)}};g.onclick=f;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}}
+addEventListener('keydown',e=>{if(!$('qz').hidden||!$('tb').hidden)return;if(e.key==='ArrowRight'&&!$('go').hidden&&i<steps().length-1){halt();next()}if(e.key==='ArrowLeft'){halt();move(i-1)}});
+[0,1].forEach(g=>$('g'+g).onclick=()=>{if((TY[k].g||0)===g)return;halt();k=g?6:0;move(0)});
+const closeT=()=>{$('tb').hidden=true;$('cmp').focus()};
+$('cmp').onclick=()=>{halt();show();$('tb').hidden=false;$('tx').focus()};$('tx').onclick=closeT;
+$('tb').onclick=e=>{const b=e.target.closest('[data-k]');if(b){k=+b.dataset.k;$('tb').hidden=true;move(1);$('go').focus()}else if(e.target===$('tb'))closeT()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('tb').hidden)closeT()});
+const CASES=[
+{t:'Never full',q:'A 3-year-old child has severe obesity and is constantly hungry. Plasma leptin is undetectable. Which change in the arcuate nucleus best explains the hunger?',o:['NPY neurons are more active and POMC neurons are less active','NPY neurons are less active and POMC neurons are more active','Both NPY and POMC neurons are more active','Neither changes, because leptin acts only on the brain stem'],a:0,w:'Leptin normally inhibits NPY neurons and stimulates POMC neurons. Without it, the brain behaves as if the fat stores were empty: NPY rises, melanocortins fall, and eating increases. Leptin injections treat this rare condition. The “Losing weight” route shows the same signals, because leptin is low there too.',k:2},
+{t:'High leptin, still hungry',q:'A man with obesity has a plasma leptin of three times normal, yet his appetite is not reduced. Which one of the following best explains this?',o:['His adipose tissue does not make leptin','Leptin stimulates NPY neurons when its level is high','His hypothalamus responds weakly to leptin','Leptin controls only the size of single meals'],a:2,w:'Plasma leptin is proportional to fat mass, so a high level is expected. The problem is leptin resistance: the arcuate neurons respond weakly. The brain then defends a higher level of body fat. This is why leptin injections help little in common obesity.',k:4},
+{t:'A receptor defect',q:'A family has early-onset obesity with intense hunger. Leptin rises normally with fat mass and POMC neurons make α-MSH normally. Which receptor is most likely to be defective?',o:['Ghrelin receptor','MC4 receptor','CCK receptor','Orexin receptor'],a:1,w:'α-MSH suppresses appetite through MC4 receptors on second-order neurons, especially in the PVN. When these receptors fail, the appetite-suppressing pathway is weak although leptin and α-MSH are normal. MC4 receptor mutations are the most common single-gene cause of obesity. Loss of ghrelin or orexin receptors would reduce appetite.',k:9},
+{t:'After gastric bypass',q:'A woman has a gastric bypass. Within weeks, before she has lost much weight, she feels full after small meals. Which one of the following best explains this early change?',o:['Leptin rises sharply after the operation','More nutrients reach the lower intestine quickly, so more PYY is released','NPY neurons are removed from hypothalamic control','The vagus nerve starts to stimulate the lateral hypothalamus'],a:1,w:'Nutrients reach the lower small intestine sooner, and L cells there release more PYY and GLP-1. PYY inhibits NPY neurons, so meals end early. Leptin cannot be the cause: it falls as fat is lost. Ghrelin often falls too, but studies differ.',k:8},
+{t:'Just before lunch',q:'Blood is taken from a healthy volunteer every 30 minutes through the morning. Which signal rises steadily and peaks just before lunch?',o:['PYY','CCK','Leptin','Ghrelin'],a:3,w:'Ghrelin comes from the empty stomach, rises before meals and falls after them. It is the only one of these four that stimulates appetite. PYY and CCK rise during and after a meal. Leptin follows fat mass and changes little from one meal to the next.',k:0},
+{t:'A hypothalamic lesion',q:'In a classic experiment, a small area on both sides of a rat’s hypothalamus is destroyed. The rat stops eating and loses weight. Which area was destroyed?',o:['Paraventricular nucleus','Ventromedial nucleus','Lateral hypothalamic area','Nucleus tractus solitarius'],a:2,w:'The lateral hypothalamic area is the hunger centre. Its orexin and MCH neurons promote eating, so destroying it stops eating. Destroying the ventromedial or paraventricular nucleus has the opposite effect: overeating and obesity. The nucleus tractus solitarius is in the brain stem, not the hypothalamus.'}];
+let qi=0,qa=[];try{const z=JSON.parse(store.get('food-ans'));if(Array.isArray(z))qa=z}catch{}
+const LT='ABCDE',keepAns=()=>store.set('food-ans',JSON.stringify(qa));
+function qdraw(){const c=CASES[qi],p=qa[qi],done=p!=null;
+ $('qn').innerHTML=CASES.map((z,j)=>{const a=qa[j],m=a==null?'':a===z.a?' ✓':' ✗';return`<button type="button" data-q="${j}" aria-pressed="${j===qi}" aria-label="Question ${j+1}${m?m===' ✓'?', correct':', not correct':''}">${j+1}${m}</button>`}).join('');
+ $('qt').textContent=`Question ${qi+1} of ${CASES.length}`+(done?': '+c.t:'');$('qs').textContent=c.q;
+ $('qo').innerHTML=c.o.map((t,j)=>`<li><button type="button" data-o="${j}"${done?` data-s="${j===c.a?'ok':j===p?'no':''}"`:''}>${LT[j]}. ${t}</button></li>`).join('');
+ $('qf').textContent=done?(p===c.a?'Correct. ':`Not quite. The answer is ${LT[c.a]}. `)+c.w:'';$('qd').hidden=!done||c.k==null;$('qr').hidden=!qa.some(a=>a!=null)}
+const qscript=()=>{const c=CASES[qi],cut=(e,t)=>t.match(/[^.!?]+[.!?]+|[^.!?]+$/g).filter(x=>x.trim()).map(x=>[[e],x.trim()]);
+ return qa[qi]==null?[...cut($('qs'),c.q),...c.o.map((t,j)=>[[$('qo').children[j].firstChild],`Option ${LT[j]}. ${t}`])]:cut($('qf'),$('qf').textContent)};
+const qgo=j=>{hush();qi=j;qdraw();$('qz').firstChild.scrollTop=0},qclose=()=>{hush();$('qz').hidden=true;$('qb').focus()};
+$('qb').onclick=()=>{halt();show();$('qz').hidden=false;const j=CASES.findIndex((_,j)=>qa[j]==null);qgo(j<0?0:j);$('qx').focus()};
+$('qx').onclick=qclose;$('qz').onclick=e=>{if(e.target===$('qz'))qclose()};
+$('qn').onclick=e=>{const b=e.target.closest('[data-q]');if(b)qgo(+b.dataset.q)};$('qe').onclick=()=>qgo((qi+1)%CASES.length);
+$('qo').onclick=e=>{const b=e.target.closest('[data-o]');if(!b||qa[qi]!=null)return;qa[qi]=+b.dataset.o;keepAns();qdraw();if(sound)speak(null,qscript())};
+$('qr').onclick=()=>{qa=[];keepAns();qgo(0)};
+$('qh').onclick=()=>keep.length?hush():speak(null,qscript());
+$('qd').onclick=()=>{k=CASES[qi].k;predict=0;$('qz').hidden=true;move(1);$('go').focus()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('qz').hidden)qclose()});
+const BG=[['white','White','#fff'],['slide','Slide blue','#d0eaf3'],['blush','Blush','#ffd9d2'],['lemon','Lemon','#fbf0a6'],['graph','Graph paper','repeating-linear-gradient(90deg,#fff 0 4px,#a9c8e0 4px 5px)'],['chalk','Chalkboard','#1f3d36'],['night','Night','#15131a']],root=document.documentElement;
+$('sw').innerHTML=BG.map(b=>`<button type="button" data-b="${b[0]}" title="${b[1]}" aria-label="${b[1]} background"><i style="background:${b[2]}"></i></button>`).join('');
+const paint=b=>{root.dataset.bg=b;for(const x of $('sw').children)x.setAttribute('aria-pressed',x.dataset.b===b)};
+const saved=()=>{let b=null;try{b=localStorage.getItem('food-bg')}catch{}const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;paint(BG.some(x=>x[0]===b)?b:root.dataset.bg||(dark?'night':'white'))};
+$('sw').onclick=e=>{const b=e.target.closest('button');if(b){paint(b.dataset.b);try{localStorage.setItem('food-bg',b.dataset.b)}catch{}}};saved();
+const start=d=>{if(d){k=TY[d.k]?d.k:0;predict=d.predict?1:0;i=Math.max(0,Math.min(steps().length-1,d.i|0));if(Array.isArray(d.score))score=d.score;tried=d.tried||{}}show(true)};
+start();const hot=window.claude?.hot;hot?.snapshot?.(()=>({k,predict,i,score,tried}));if(hot?.ready)hot.ready(start);else if(hot?.data)start(hot.data);
+const ro=new ResizeObserver(()=>camera(true));ro.observe($('map'));
+}
+</script>
+</body></html>
